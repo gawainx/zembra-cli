@@ -11,8 +11,21 @@ SCHEMA_SQL_PATH = (
     Path(__file__).resolve().parents[3]
     / "vendor"
     / "zembra-schema"
+    / "migrations"
     / "sqlite"
     / "001_initial_schema.sql"
+)
+
+MIGRATION_SQL_PATHS = tuple(
+    SCHEMA_SQL_PATH.parent / name
+    for name in (
+        "001_initial_schema.sql",
+        "002_add_note_role.sql",
+        "003_add_bidirectional_sync.sql",
+        "004_add_hierarchical_tags.sql",
+        "005_register_unified_postgres_contract.sql",
+        "006_register_workspace_members_rls_contract.sql",
+    )
 )
 
 CORE_TABLES = (
@@ -152,6 +165,8 @@ def initialize_database(
         None.
     """
     connection.executescript(read_initial_schema(schema_path))
+    for migration_path in MIGRATION_SQL_PATHS[1:]:
+        connection.executescript(read_initial_schema(migration_path))
     connection.commit()
 
 

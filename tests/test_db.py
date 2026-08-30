@@ -33,7 +33,7 @@ def test_initialize_database_creates_core_tables(tmp_path) -> None:
 
 
 def test_initialize_database_creates_note_role_column(tmp_path) -> None:
-    """Verify the v0.2.0 schema creates the immutable note role column.
+    """Verify the v0.6.1 schema creates the immutable note role column.
 
     Args:
         tmp_path: Pytest temporary directory fixture.
